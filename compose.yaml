@@ -1,0 +1,17 @@
+services:
+  ytd-service:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      AUDIO_TTL_SECONDS: "300"
+      DOWNLOAD_WORKERS: "2"
+      MAX_PENDING_JOBS: "100"
+      MAX_AUDIO_BYTES: "268435456"
+      MAX_STORED_AUDIO_BYTES: "1073741824"
+      MAX_SOURCE_BYTES: "536870912"
+      MAX_DURATION_SECONDS: "14400"
+      DOWNLOAD_TMP_DIR: /tmp
+    tmpfs:
+      - /tmp:size=2g,mode=1777
+    restart: unless-stopped
